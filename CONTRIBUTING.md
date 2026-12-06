@@ -32,10 +32,7 @@ bakeoff-results-build-index --help
 
 ## Before opening a PR
 
-```sh
-uv run python -m compileall -q src tests
-uv run pytest
-```
+Run `gate` (`gate --list`).
 
 ## Commits and PRs
 

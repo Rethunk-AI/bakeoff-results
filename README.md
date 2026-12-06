@@ -10,7 +10,7 @@
 
 ---
 
-Private staging repo for approved bakeoff result bundles from `Rethunk-AI/bakeoff`.
+Staging repo for approved bakeoff result bundles from `Rethunk-AI/bakeoff`.
 Bundles are validated, indexed, and published to GitHub Pages after signer policy
 and release approval checks pass.
 
