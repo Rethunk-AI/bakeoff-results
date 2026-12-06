@@ -44,4 +44,4 @@ Python 3.12+. Validator and index builder stay stdlib-only. The queue server add
 
 ## Gate budget
 
-Budget: 10 s warm, 30 s cold. pytest runs single-process (no xdist, so no `-n auto` oversubscription) and is the slowest step; no step is duplicated between `.gate.toml` and the project.
+pytest runs single-process (no xdist, so no `-n auto` oversubscription) and is the slowest step; no step is duplicated between `.gate.toml` and the project.
