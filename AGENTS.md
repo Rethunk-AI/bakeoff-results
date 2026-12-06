@@ -14,8 +14,8 @@ src/bakeoff_results/
   queue_app.py                      HTTP routing for the worker API
   queue_server.py                   CLI: serve / enqueue
   queue_dashboard.py                admin HTML for /runners
-tests/test_bundle_tools.py
-tests/test_queue_api.py
+  signers_commit.py                 signers.yaml commit-signature check
+tests/                             pytest suite
 signers.yaml                        signer allowlist (bakeoff-results-signers/v1)
 signers.example.yaml
 GOVERNANCE.md
