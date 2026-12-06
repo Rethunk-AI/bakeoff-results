@@ -33,8 +33,8 @@ bakeoff-results-build-index --help
 ## Before opening a PR
 
 ```sh
-python -m compileall src tests
-PYTHONPATH=src python -m unittest discover -s tests
+uv run python -m compileall -q src tests
+uv run pytest
 ```
 
 ## Commits and PRs
