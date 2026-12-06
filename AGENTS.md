@@ -30,7 +30,7 @@ Python 3.12+. Validator and index builder stay stdlib-only. The queue server add
 
 **verify** (every push/PR): signers.yaml commit-signature check, compile, unit tests, `validate --scan --allow-empty`, Sigstore bundle verification, `build_index`.
 
-**publish** (`main` only, after verify, `github-pages` env): validate, build_index, attest `site/`, deploy Pages.
+**publish** (push or dispatch on `main`, after verify, `github-pages` env): downloads the `site` artifact verify built, attests `site/`, deploys Pages.
 
 ## Invariants
 
@@ -42,6 +42,6 @@ Python 3.12+. Validator and index builder stay stdlib-only. The queue server add
 - Registration is gated by the public-key whitelist. OAuth is out of scope.
 - `PAUSED` runners must not claim; `IDLE` runners may. Pause does not drop an in-flight claim.
 
-## Gate budget
+## Gate
 
 pytest runs single-process (no xdist, so no `-n auto` oversubscription) and is the slowest step; no step is duplicated between `.gate.toml` and the project.
