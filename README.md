@@ -39,7 +39,7 @@ Install, build, test, and verify: [HUMANS.md](HUMANS.md).
 | [AGENTS.md](AGENTS.md) | File layout, schema versions, CI jobs, invariants |
 | [GOVERNANCE.md](GOVERNANCE.md) | Result states, signer policy, moderation standards |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting, threat scope, trust bootstrap |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Commits, hooks, PR process |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Commits, PR process |
 | [CHANGELOG.md](CHANGELOG.md) | Release notes |
 
 ## License
