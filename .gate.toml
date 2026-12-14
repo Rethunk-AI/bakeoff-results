@@ -1,3 +1,5 @@
+inert = ["*.md", ".github/**/*.md", "docs/**", "LICENSE"]
+
 [gates.deps]
 run = "uv run deptry ."
 
