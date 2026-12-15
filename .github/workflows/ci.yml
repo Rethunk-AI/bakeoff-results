@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: Rethunk-Tech/gh-actions/setup-python@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
+      - uses: Rethunk-Tech/gh-actions/setup-python@87cc6c4b486ae89f253f44bc5fa028e21ceaaf35 # v1.38
         with:
           python-version: ${{ matrix.python-version }}
           install-args: --locked
