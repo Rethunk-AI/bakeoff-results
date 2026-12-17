@@ -121,7 +121,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url || steps.deploy-last.outputs.page_url }}
     permissions:
       contents: read
       id-token: write
@@ -150,8 +150,30 @@ jobs:
         with:
           path: ./site
 
+      # deploy-pages can list artifacts before a just-finalized upload shows up and find none
+      # (actions/deploy-pages#451); its own lookup is the evidence, so retry it rather than sleep first.
       - name: Deploy to GitHub Pages
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      - name: Back off before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 15
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      - name: Back off before the last deploy attempt
+        if: steps.deploy-retry.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (last attempt)
+        id: deploy-last
+        if: steps.deploy-retry.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   # One required check for branch protection to point at.
