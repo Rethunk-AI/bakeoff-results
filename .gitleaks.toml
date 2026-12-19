@@ -11,3 +11,11 @@ paths = [
   '''^[^/]+/(.+/)?build/''',
   '''^tmp/''',
 ]
+
+[[allowlists]]
+description = "Test files hold fixture credentials that are not secrets"
+paths = [
+  '''_test\.go$''',
+  '''\.test\.[cm]?[jt]sx?$''',
+  '''(^|/)testdata/''',
+]
