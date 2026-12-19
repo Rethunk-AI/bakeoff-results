@@ -48,6 +48,7 @@ ignore = ["E501"]
 "src/bakeoff_results/signers_commit.py" = ["S603", "S607"]
 # pytest asserts; fixture tokens and /tmp path-injection cases; local urlopen and git in tests
 "tests/*.py" = ["S101", "S106", "S108", "S310", "S603", "S607"]
+"tests/**" = ["S101"]
 
 [tool.deptry]
 known_first_party = ["bakeoff_results"]
